@@ -1,30 +1,43 @@
-# Enterprise AI Governance & DLP Hardening Framework
+# Enterprise AI Governance &amp; DLP Hardening Framework
 
-## Overview
-This repository documents a robust security framework for governing Generative AI (GenAI) within regulated environments (NIST 800-171 / CMMC Level 2). It focuses on preventing data exfiltration of CUI, FCI, and PII while maintaining executive productivity.
+![Microsoft Purview](https://img.shields.io/badge/Microsoft%20Purview-5C2D91?style=flat-square) ![Microsoft 365 Copilot](https://img.shields.io/badge/Microsoft%20365%20Copilot-107C10?style=flat-square) ![Defender for Cloud Apps](https://img.shields.io/badge/Defender%20for%20Cloud%20Apps-0078D4?style=flat-square) ![Entra Global Secure Access](https://img.shields.io/badge/Entra%20Global%20Secure%20Access-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![NIST 800-171](https://img.shields.io/badge/NIST%20800--171-2E3440?style=flat-square)
 
-## Key Technical Implementations
+A security framework for governing **generative AI** in regulated environments (NIST SP 800-171 / CMMC Level 2). It prevents CUI, FCI and PII from leaking through AI tools while keeping leadership productive.
 
-### 1. AI-Contextual Sensitive Info Types (SIT)
-Traditional SITs often fail in conversational AI contexts. This framework utilizes a **High-Confidence AI Logic** pattern:
-* **Primary Element:** CUI Keywords / Regex.
-* **Supporting Evidence:** AI Intent Keywords (e.g., *summarize, draft, analyze*).
-* **Proximity:** Strict **150-character limit** to ensure context-aware detection in chat prompts.
+## Key implementations
 
-### 2. Tiered Sensitivity Labels & AI "Blinding"
-Implemented a tiered permission model to control AI extraction rights:
-* **Standard Users (Restricted Editor):** Strips the `EXTRACT` right. Microsoft 365 Copilot is "blinded" to these files, preventing accidental leakage in AI summaries.
-* **Executive Exception (Editor):** Retains AI productivity features for authorized leadership (CEO/CFO).
-* **Container Governance:** Enabled `EnableMIPLabels` via PowerShell to extend protection to SharePoint and Teams containers.
+### 1. AI-aware sensitive information types
 
-### 3. Shadow AI Remediation & Data Sovereignty
-Using **Microsoft Entra Global Secure Access (GSA)** and **Defender for Cloud Apps**, we enforce a "US-Sovereign Only" AI policy:
-* **Hard Block:** Unsanctioned foreign-hosted AI platforms (e.g., platforms based in Spain, Israel, Sweden) are blocked at the URL level.
-* **Traffic Tunneling:** All GenAI traffic is routed through a dedicated Microsoft Traffic Profile for real-time inspection.
+Traditional sensitive info types often miss conversational AI prompts. This framework uses a **high-confidence AI pattern**:
 
-### 4. Observability & Monitoring
-* **Entra Insights:** Utilizing Generative AI Insights logs to monitor identity-based risks and Agent ID interactions.
-* **Purview AI Observability:** Centralized dashboard for monitoring oversharing and sensitive data trends across sanctioned agents.
+| Element | Configuration |
+|---|---|
+| **Primary element** | CUI keywords and regex |
+| **Supporting evidence** | AI-intent keywords (*summarize, draft, analyze*) |
+| **Proximity** | Strict 150-character window for context-aware detection in prompts |
 
-## Usage & Compliance
-This framework aligns with the **SOP AI-01 (Acceptable Use of AI)**, mandating a "Human-in-the-Loop" fact-checking process and a US-based data residency requirement for all AI processing.
+### 2. Tiered sensitivity labels and AI "blinding"
+
+- **Standard users (Restricted Editor):** the `EXTRACT` usage right is removed, so Microsoft 365 Copilot can't summarize those files
+- **Executive exception (Editor):** keeps AI features for authorized leadership
+- **Container governance:** `EnableMIPLabels` is turned on so labels extend to SharePoint sites and Teams
+
+### 3. Shadow-AI controls and data residency
+
+With **Entra Global Secure Access** and **Defender for Cloud Apps**, the framework enforces a US-hosted-only AI policy:
+
+- **Hard block:** unsanctioned, non-US-hosted AI platforms are blocked at the URL level
+- **Traffic tunneling:** all generative AI traffic goes through a dedicated Microsoft traffic profile for real-time inspection
+
+### 4. Observability
+
+- **Entra insights:** generative AI insight logs for identity-based risk and agent interactions
+- **Purview AI observability:** a central view of oversharing and sensitive-data trends across sanctioned agents
+
+## Policy alignment
+
+The framework supports an **Acceptable Use of AI** standard operating procedure. It requires human-in-the-loop fact checking and US data residency for all AI processing.
+
+---
+
+<sub>Built by <b>Alejandro (Alex) Cortez</b> · Founder &amp; Chief Solutions Architect, <a href="https://syntengrovision.com">Syntengro Vision</a> · San Diego, CA</sub>
